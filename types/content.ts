@@ -116,6 +116,8 @@ export type IdeaArticle = {
   tags: string[];
   /** Slug of a /projects entry this idea grew out of — shown as "Related project". */
   relatedProjectSlug?: string;
+  /** Where the article was originally published (e.g. LinkedIn) — shown as a link at the end. */
+  externalUrl?: string;
   published: boolean;
 };
 

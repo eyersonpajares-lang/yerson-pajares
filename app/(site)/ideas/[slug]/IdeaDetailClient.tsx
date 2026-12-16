@@ -58,6 +58,21 @@ export function IdeaDetailClient({
             ))}
           </div>
 
+          {idea.externalUrl && (
+            <div className="mt-6 border-t border-line pt-6">
+              <a
+                href={idea.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-block"
+              >
+                <span className="font-display text-xl tracking-tight group-hover:text-accent">
+                  {t.ideas.readOriginal} ↗
+                </span>
+              </a>
+            </div>
+          )}
+
           {relatedProject && (
             <div className="mt-6 border-t border-line pt-6">
               <p className="font-mono text-xs uppercase tracking-wide text-accent">

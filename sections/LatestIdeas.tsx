@@ -28,7 +28,7 @@ export function LatestIdeas() {
             <Reveal key={idea.slug} delay={i * 80}>
               <Link href={`/ideas/${idea.slug}`} className="group flex h-full flex-col">
                 <p className="font-mono text-xs uppercase tracking-wide text-muted">
-                  {formatDate(idea.date, lang)} · {idea.readingTime} {t.ideas.minRead}
+                  {formatDate(idea.date, lang)}
                 </p>
                 <h3 className="mt-3 font-display text-xl leading-snug tracking-tight group-hover:text-accent md:text-2xl">
                   {pick(idea.title)}

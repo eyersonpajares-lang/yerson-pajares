@@ -95,9 +95,6 @@ export function IdeasListClient() {
                   <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft md:text-base">
                     {pick(idea.excerpt)}
                   </p>
-                  <span className="mt-4 inline-block font-mono text-xs uppercase tracking-wide text-muted">
-                    {idea.readingTime} {t.ideas.minRead}
-                  </span>
                 </div>
               </Link>
             </Reveal>

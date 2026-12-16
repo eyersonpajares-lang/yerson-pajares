@@ -69,6 +69,7 @@ export const dictionaries = {
       viewAll: "Ver todas las ideas",
       minRead: "min de lectura",
       relatedProject: "Proyecto relacionado",
+      readOriginal: "Leer en LinkedIn",
     },
     contact: {
       title: "LET'S BUILD SOMETHING.",
@@ -150,6 +151,7 @@ export const dictionaries = {
       viewAll: "View all ideas",
       minRead: "min read",
       relatedProject: "Related project",
+      readOriginal: "Read on LinkedIn",
     },
     contact: {
       title: "LET'S BUILD SOMETHING.",

@@ -36,7 +36,7 @@ export function IdeaDetailClient({
             {pick(idea.title)}
           </h1>
           <p className="mt-4 font-mono text-xs uppercase tracking-wide text-muted">
-            {formatDate(idea.date, lang)} · {idea.readingTime} {t.ideas.minRead}
+            {formatDate(idea.date, lang)}
           </p>
 
           <div className="mt-10 flex flex-col gap-5 border-t border-line pt-10">
@@ -57,6 +57,21 @@ export function IdeaDetailClient({
               </span>
             ))}
           </div>
+
+          {idea.externalUrl && (
+            <div className="mt-6 border-t border-line pt-6">
+              <a
+                href={idea.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-block"
+              >
+                <span className="font-display text-xl tracking-tight group-hover:text-accent">
+                  {t.ideas.readOriginal} ↗
+                </span>
+              </a>
+            </div>
+          )}
 
           {relatedProject && (
             <div className="mt-6 border-t border-line pt-6">

@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/experience`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/projects`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/services`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/ideas`, changeFrequency: "weekly", priority: 0.8 },
   ];
 

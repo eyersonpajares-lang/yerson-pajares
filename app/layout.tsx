@@ -26,6 +26,11 @@ export const metadata: Metadata = {
     template: `%s — ${settings.displayName}`,
   },
   description: settings.site.description,
+  // Set GOOGLE_SITE_VERIFICATION in Vercel to the code Google Search Console
+  // gives for the "HTML tag" method.
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     title: settings.site.title,
     description: settings.site.description,

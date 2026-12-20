@@ -17,7 +17,7 @@ export function FeaturedExperience({ experiences }: { experiences: Experience[] 
   const active = experiences.find((e) => e.slug === openSlug) ?? null;
 
   return (
-    <section id="experience" className="border-t border-line py-20 md:py-28">
+    <section id="experience" className="border-t border-line bg-paper-dim py-20 md:py-28">
       <Container>
         <Reveal>
           <Kicker>{t.featuredExperience.kicker}</Kicker>
@@ -26,7 +26,7 @@ export function FeaturedExperience({ experiences }: { experiences: Experience[] 
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-10">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 md:gap-8">
           {featured.map((experience, i) => (
             <Reveal key={experience.slug} delay={i * 80}>
               <ExperienceCard

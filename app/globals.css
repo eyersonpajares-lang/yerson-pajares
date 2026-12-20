@@ -8,6 +8,12 @@
   --color-muted: #6f6a5e;
   --color-line: #e2ddd0;
   --color-accent: #9c4a24;
+  --color-accent-bright: #c8622f;
+  --color-accent-soft: #f3e2d4;
+  --color-deep: #0f2a30;
+  --color-deep-soft: #1a3f47;
+  --color-on-deep: #f4efe6;
+  --color-on-deep-muted: #a9bcbc;
 }
 
 @theme inline {
@@ -18,13 +24,22 @@
   --color-muted: var(--color-muted);
   --color-line: var(--color-line);
   --color-accent: var(--color-accent);
+  --color-accent-bright: var(--color-accent-bright);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-deep: var(--color-deep);
+  --color-deep-soft: var(--color-deep-soft);
+  --color-on-deep: var(--color-on-deep);
+  --color-on-deep-muted: var(--color-on-deep-muted);
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 
-* {
-  border-color: var(--color-line);
+/* In a layer so border-color utilities (border-ink, border-accent…) can override it. */
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
 }
 
 html {
@@ -85,4 +100,29 @@ body {
     linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
   background-size: 28px 28px;
   background-position: center;
+}
+
+/* Hero backdrop: a warm terracotta glow and a cool petrol glow over a
+   blueprint grid that fades out toward the edges. */
+.hero-backdrop {
+  background:
+    radial-gradient(55% 60% at 88% 12%, rgb(200 98 47 / 0.22), transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgb(200 98 47 / 0.07), transparent 70%),
+    linear-gradient(180deg, var(--color-paper) 0%, #f6f1e7 100%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(26 63 71 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(26 63 71 / 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(70% 70% at 70% 30%, #000 20%, transparent 75%);
+}
+
+/* Dark petrol band (contact, footer) with a soft terracotta glow. */
+.deep-band {
+  background:
+    radial-gradient(50% 80% at 100% 0%, rgb(200 98 47 / 0.22), transparent 65%),
+    radial-gradient(40% 60% at 0% 100%, rgb(169 188 188 / 0.1), transparent 70%),
+    var(--color-deep);
 }

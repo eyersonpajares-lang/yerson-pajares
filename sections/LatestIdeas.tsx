@@ -14,7 +14,7 @@ export function LatestIdeas() {
   const published = ideas.filter((idea) => idea.published).slice(0, 3);
 
   return (
-    <section id="ideas" className="border-t border-line py-20 md:py-28">
+    <section id="ideas" className="border-t border-line bg-paper-dim py-20 md:py-28">
       <Container>
         <Reveal>
           <Kicker>{t.ideas.kicker}</Kicker>
@@ -23,11 +23,11 @@ export function LatestIdeas() {
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+        <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-6">
           {published.map((idea, i) => (
             <Reveal key={idea.slug} delay={i * 80}>
-              <Link href={`/ideas/${idea.slug}`} className="group flex h-full flex-col">
-                <p className="font-mono text-xs uppercase tracking-wide text-muted">
+              <Link href={`/ideas/${idea.slug}`} className="group flex h-full flex-col border border-line border-t-2 border-t-accent-bright bg-paper p-7 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgb(15_42_48/0.35)]">
+                <p className="font-mono text-xs uppercase tracking-wide text-accent">
                   {formatDate(idea.date, lang)}
                 </p>
                 <h3 className="mt-3 font-display text-xl leading-snug tracking-tight group-hover:text-accent md:text-2xl">

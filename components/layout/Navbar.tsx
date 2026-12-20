@@ -64,7 +64,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-ink-soft transition-colors hover:text-ink"
+              className="text-sm text-ink-soft transition-colors hover:text-accent"
             >
               {item.label}
             </Link>
@@ -75,7 +75,7 @@ export function Navbar() {
           <LanguageSwitch />
           <a
             href={cvHref}
-            className="inline-flex items-center gap-1.5 border border-ink px-4 py-2 text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
+            className="inline-flex items-center gap-1.5 border border-ink px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:bg-accent hover:text-paper"
             download
           >
             {t.nav.downloadCv} ↓

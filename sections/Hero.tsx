@@ -22,9 +22,14 @@ export function Hero() {
   const cvHref = cvUrls[lang] ? `${cvUrls[lang]}?download` : settings.cv[lang];
 
   return (
-    <section id="top" className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
-      <Container>
-        <p className="animate-reveal font-mono text-xs uppercase tracking-[0.25em] text-muted">
+    <section
+      id="top"
+      className="hero-backdrop relative -mt-16 overflow-hidden pt-32 pb-20 md:-mt-20 md:pt-44 md:pb-28"
+    >
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
+      <Container className="relative">
+        <p className="animate-reveal flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-accent">
+          <span aria-hidden="true" className="h-px w-10 bg-accent-bright" />
           {settings.positioning}
         </p>
 
@@ -33,7 +38,7 @@ export function Hero() {
             {settings.displayName}
           </h1>
 
-          <div className="relative aspect-square w-14 shrink-0 overflow-hidden rounded-full border border-line sm:w-20 md:w-24">
+          <div className="relative aspect-square w-14 shrink-0 overflow-hidden rounded-full shadow-[0_12px_32px_-12px_rgb(15_42_48/0.5)] ring-2 ring-accent-bright ring-offset-4 ring-offset-paper sm:w-20 md:w-24">
             <Image
               src="/images/yerson-pajares.png"
               alt={settings.displayName}
@@ -61,9 +66,16 @@ export function Hero() {
               {t.hero.description}
             </p>
 
-            <p className="font-mono text-xs uppercase tracking-wider text-muted">
-              {skills.join(" · ")}
-            </p>
+            <ul className="flex flex-wrap gap-2">
+              {skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="rounded-full border border-deep-soft/15 bg-deep-soft/[0.06] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-deep-soft"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
 
             <div className="flex flex-wrap items-center gap-4">
               <Button href="/#experience" variant="primary">

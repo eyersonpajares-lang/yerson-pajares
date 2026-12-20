@@ -11,10 +11,11 @@ export function Kicker({
   return (
     <p
       className={cn(
-        "font-mono text-xs uppercase tracking-[0.2em] text-accent",
+        "flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-accent",
         className
       )}
     >
+      <span aria-hidden="true" className="h-px w-8 bg-accent-bright" />
       {children}
     </p>
   );

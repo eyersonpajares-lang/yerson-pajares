@@ -30,7 +30,7 @@ export function MediaFrame({
     if (fit === "contain") {
       return (
         <div className={cn("flex items-center justify-center", className)}>
-          <div className="relative aspect-square w-[160px] shrink-0 overflow-hidden border border-line bg-paper-dim p-6 sm:w-[180px] md:w-[200px] md:p-7">
+          <div className="relative aspect-square w-[160px] shrink-0 overflow-hidden border border-line bg-white p-6 shadow-[0_14px_30px_-18px_rgb(15_42_48/0.4)] sm:w-[180px] md:w-[200px] md:p-7">
             <Image
               src={src}
               alt={alt}

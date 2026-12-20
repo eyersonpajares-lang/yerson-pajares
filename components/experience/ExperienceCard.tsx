@@ -20,8 +20,12 @@ export function ExperienceCard({
     <button
       type="button"
       onClick={onExplore}
-      className="group block w-full text-left"
+      className="group relative block h-full w-full overflow-hidden border border-line border-t-2 border-t-deep-soft bg-paper p-7 text-left shadow-[0_1px_0_rgb(22_20_15/0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_18px_40px_-20px_rgb(15_42_48/0.35)] md:p-9"
     >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-accent to-accent-bright transition-transform duration-500 group-hover:scale-x-100"
+      />
       <p className="font-mono text-xs uppercase tracking-wide text-muted">
         {pick(experience.period)}
       </p>
@@ -39,7 +43,7 @@ export function ExperienceCard({
       )}
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
         {experience.tags.slice(0, 5).map((tag) => (
-          <span key={tag} className="font-mono text-xs uppercase tracking-wide text-muted">
+          <span key={tag} className="font-mono text-xs uppercase tracking-wide text-deep-soft/80">
             {tag}
           </span>
         ))}

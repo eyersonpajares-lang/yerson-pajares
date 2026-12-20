@@ -14,7 +14,7 @@ export function Contact() {
   const cvHref = cvUrls[lang] ? `${cvUrls[lang]}?download` : settings.cv[lang];
 
   return (
-    <section id="contact" className="border-t border-line py-24 md:py-32">
+    <section id="contact" className="deep-band relative overflow-hidden py-24 text-on-deep md:py-32">
       <Container>
         <Reveal className="max-w-3xl">
           <div className="flex items-center gap-3">
@@ -23,9 +23,9 @@ export function Contact() {
               alt={settings.displayName}
               width={40}
               height={40}
-              className="h-10 w-10 rounded-full border border-line object-cover"
+              className="h-10 w-10 rounded-full object-cover ring-2 ring-accent-bright ring-offset-2 ring-offset-deep"
             />
-            <p className="font-mono text-xs uppercase tracking-wide text-muted">
+            <p className="font-mono text-xs uppercase tracking-wide text-on-deep-muted">
               {settings.displayName}
             </p>
           </div>
@@ -33,7 +33,7 @@ export function Contact() {
           <h2 className="mt-6 font-display text-5xl tracking-tight sm:text-6xl md:text-7xl">
             {t.contact.title}
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-ink-soft">
+          <p className="mt-6 text-lg leading-relaxed text-on-deep-muted">
             {t.contact.text}
             <br />
             {t.contact.text2}
@@ -43,10 +43,10 @@ export function Contact() {
             <Button href={`mailto:${settings.email}`} variant="primary">
               {t.contact.email} →
             </Button>
-            <Button href={settings.linkedinUrl} variant="secondary" external>
+            <Button href={settings.linkedinUrl} variant="secondaryOnDark" external>
               {t.contact.linkedin}
             </Button>
-            <Button href={cvHref} variant="ghost" external>
+            <Button href={cvHref} variant="ghostOnDark" external>
               {t.contact.cv} ↓
             </Button>
           </div>

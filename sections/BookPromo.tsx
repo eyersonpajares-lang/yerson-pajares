@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { BuyButtons } from "@/components/book/BuyButtons";
 
-export function BookPromo() {
+export function BookPromo({ mpEnabled = false }: { mpEnabled?: boolean }) {
   const { t, pick, pickList } = useLanguage();
 
   return (
@@ -45,7 +45,7 @@ export function BookPromo() {
           </ul>
 
           <div className="mt-8">
-            <BuyButtons />
+            <BuyButtons mpEnabled={mpEnabled} />
           </div>
 
           <div className="mt-6">

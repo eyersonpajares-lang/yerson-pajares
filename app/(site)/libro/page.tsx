@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { book } from "@/lib/data/book";
+import { isMercadoPagoEnabled } from "@/lib/payments/mercadopago";
 import { BookPageClient } from "./BookPageClient";
 
 export const metadata: Metadata = {
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function BookPage() {
-  return <BookPageClient />;
+  return <BookPageClient mpEnabled={isMercadoPagoEnabled()} />;
 }

@@ -4,10 +4,15 @@ import { settings } from "@/lib/data/settings";
 /**
  * The e-book Yerson sells from the site.
  *
- * To start selling through Hotmart, Gumroad or similar, set
- * NEXT_PUBLIC_BOOK_CHECKOUT_URL in Vercel to the product's checkout link.
- * Until then, the buy button opens WhatsApp with a pre-filled message so
- * he can take payment by Yape/Plin/transfer and send the PDF by hand.
+ * How the buy buttons work, first match wins:
+ * 1. MERCADOPAGO_ACCESS_TOKEN set (server env) → "Pagar con Mercado Pago"
+ *    posts to /api/libro/checkout, which sends the buyer to Checkout Pro.
+ *    After paying they land on /libro/gracias, which checks the payment
+ *    with Mercado Pago and shows the download link from BOOK_DOWNLOAD_URL.
+ * 2. NEXT_PUBLIC_BOOK_CHECKOUT_URL set → button goes to that store link
+ *    (Hotmart, Gumroad…).
+ * WhatsApp (pre-filled message, pay by Yape/Plin, PDF sent by hand) is
+ * always offered as well, so nobody is left without a way to buy.
  */
 const whatsappText = encodeURIComponent(
   'Hola Yerson, quiero comprar el libro "El viaje de la información en obra". ¿Cómo hago el pago?'
@@ -25,9 +30,11 @@ export const book = {
   price: "US$ 12",
   /** Shown next to the price for buyers in Peru. */
   priceLocal: "S/ 45",
-  checkoutUrl: checkoutUrl || `https://wa.me/${settings.phoneHref.replace("+", "")}?text=${whatsappText}`,
-  /** true when buying goes through a store (Hotmart, Gumroad…), false while it goes through WhatsApp. */
-  hasStore: Boolean(checkoutUrl),
+  /** What Mercado Pago charges (Peru account → soles). Keep in line with priceLocal. */
+  charge: { amount: 45, currency: "PEN" },
+  whatsappUrl: `https://wa.me/${settings.phoneHref.replace("+", "")}?text=${whatsappText}`,
+  /** External store checkout (Hotmart, Gumroad…), if any. */
+  storeUrl: checkoutUrl || null,
   facts: {
     es: ["82 páginas", "12 capítulos", "12 diagramas", "4 plantillas", "PDF · descarga inmediata"],
     en: ["82 pages", "12 chapters", "12 diagrams", "4 templates", "PDF · in Spanish"],

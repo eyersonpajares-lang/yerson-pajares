@@ -13,7 +13,7 @@ function chapterOffset(partIndex: number) {
   return book.parts.slice(0, partIndex).reduce((n, p) => n + p.chapters.length, 0);
 }
 
-export function BookPageClient() {
+export function BookPageClient({ mpEnabled = false }: { mpEnabled?: boolean }) {
   const { t, pick, pickList } = useLanguage();
 
   return (
@@ -53,7 +53,7 @@ export function BookPageClient() {
             </ul>
 
             <div className="mt-8">
-              <BuyButtons />
+              <BuyButtons mpEnabled={mpEnabled} />
             </div>
           </Reveal>
         </Container>
@@ -144,7 +144,7 @@ export function BookPageClient() {
             <h2 className="font-display text-4xl tracking-tight md:text-5xl">{t.book.ctaTitle}</h2>
             <p className="mt-5 text-lg leading-relaxed text-on-deep-muted">{t.book.ctaText}</p>
             <div className="mt-10">
-              <BuyButtons onDark />
+              <BuyButtons onDark mpEnabled={mpEnabled} />
             </div>
           </Reveal>
         </Container>

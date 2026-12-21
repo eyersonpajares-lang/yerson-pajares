@@ -38,6 +38,7 @@ export function Navbar() {
     { label: t.nav.experience, href: "/experience" },
     { label: t.nav.projects, href: "/projects" },
     { label: t.nav.ideas, href: "/ideas" },
+    { label: t.nav.book, href: "/libro" },
   ];
 
   return (

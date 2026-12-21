@@ -99,6 +99,8 @@ export const dictionaries = {
       ctaText: "Descarga la introducción y el primer capítulo. Si te sirve, el resto del libro te espera.",
       format: "E-book en PDF",
       mpBuy: "Comprar con Mercado Pago",
+      amazonBuy: "Comprar en Amazon (Kindle)",
+      amazonNote: "También está en Amazon Kindle, para leerlo en tu app Kindle.",
       mpNote: "Tarjeta de crédito o débito, pago seguro con Mercado Pago. Descargas el libro apenas se aprueba.",
       altWhatsapp: "¿Prefieres Yape o Plin? Cómpralo por WhatsApp",
       thanks: {
@@ -217,6 +219,8 @@ export const dictionaries = {
       ctaText: "Download the introduction and the first chapter. If it helps, the rest of the book is waiting.",
       format: "PDF e-book (in Spanish)",
       mpBuy: "Buy with Mercado Pago",
+      amazonBuy: "Buy on Amazon (Kindle)",
+      amazonNote: "Also available on Amazon Kindle, to read in your Kindle app.",
       mpNote: "Credit or debit card, secure checkout with Mercado Pago. Download the book as soon as it's approved.",
       altWhatsapp: "Prefer another payment method? Buy via WhatsApp",
       thanks: {

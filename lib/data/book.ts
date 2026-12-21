@@ -11,6 +11,8 @@ import { settings } from "@/lib/data/settings";
  *    with Mercado Pago and shows the download link from BOOK_DOWNLOAD_URL.
  * 2. NEXT_PUBLIC_BOOK_CHECKOUT_URL set → button goes to that store link
  *    (Hotmart, Gumroad…).
+ * 3. Amazon link set (see AMAZON_URL below) → "Comprar en Amazon".
+ *    When 1 or 2 is also on, Amazon shows as a second button.
  * WhatsApp (pre-filled message, pay by Yape/Plin, PDF sent by hand) is
  * always offered as well, so nobody is left without a way to buy.
  */
@@ -19,6 +21,14 @@ const whatsappText = encodeURIComponent(
 );
 
 const checkoutUrl = process.env.NEXT_PUBLIC_BOOK_CHECKOUT_URL?.trim();
+
+/**
+ * Amazon (Kindle / KDP) product page. Paste the link here, or set
+ * NEXT_PUBLIC_BOOK_AMAZON_URL in Vercel, and a "Comprar en Amazon" button
+ * appears next to the Mercado Pago one.
+ */
+const AMAZON_URL = "";
+const amazonUrl = process.env.NEXT_PUBLIC_BOOK_AMAZON_URL?.trim() || AMAZON_URL;
 
 export const book = {
   slug: "el-viaje-de-la-informacion-en-obra",
@@ -35,6 +45,8 @@ export const book = {
   whatsappUrl: `https://wa.me/${settings.phoneHref.replace("+", "")}?text=${whatsappText}`,
   /** External store checkout (Hotmart, Gumroad…), if any. */
   storeUrl: checkoutUrl || null,
+  /** Amazon Kindle product page, if published. */
+  amazonUrl: amazonUrl || null,
   facts: {
     es: ["82 páginas", "12 capítulos", "12 diagramas", "4 plantillas", "PDF · descarga inmediata"],
     en: ["82 pages", "12 chapters", "12 diagrams", "4 templates", "PDF · in Spanish"],

@@ -39,21 +39,32 @@ export function BuyButtons({
     <Button href={book.storeUrl} variant="primary" external>
       {t.book.buy} · {book.price} →
     </Button>
+  ) : book.amazonUrl ? (
+    <Button href={book.amazonUrl} variant="primary" external>
+      {t.book.amazonBuy} →
+    </Button>
   ) : (
     <Button href={book.whatsappUrl} variant="primary" external>
       {t.book.buyWhatsapp} · {book.price} →
     </Button>
   );
 
-  const whatsappIsPrimary = !mpEnabled && !book.storeUrl;
+  const whatsappIsPrimary = !mpEnabled && !book.storeUrl && !book.amazonUrl;
+  const amazonIsSecondary = Boolean(book.amazonUrl) && (mpEnabled || Boolean(book.storeUrl));
+  const secondaryVariant = onDark ? "secondaryOnDark" : "secondary";
 
   return (
     <div>
       <div className="flex flex-wrap items-center gap-4">
         {primary}
+        {amazonIsSecondary && book.amazonUrl && (
+          <Button href={book.amazonUrl} variant={secondaryVariant} external>
+            {t.book.amazonBuy} ↗
+          </Button>
+        )}
         <Button
           href={book.sample}
-          variant={onDark ? "secondaryOnDark" : "secondary"}
+          variant={secondaryVariant}
           external
           download
         >
@@ -61,7 +72,13 @@ export function BuyButtons({
         </Button>
       </div>
       <p className={`mt-4 text-sm ${muted}`}>
-        {mpEnabled ? t.book.mpNote : book.storeUrl ? t.book.storeNote : t.book.payNote}
+        {mpEnabled
+          ? t.book.mpNote
+          : book.storeUrl
+            ? t.book.storeNote
+            : book.amazonUrl
+              ? t.book.amazonNote
+              : t.book.payNote}
       </p>
       {!whatsappIsPrimary && (
         <p className={`mt-2 text-sm ${muted}`}>

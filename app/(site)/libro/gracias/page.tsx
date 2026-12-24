@@ -13,6 +13,7 @@ export default async function ThanksPage(props: PageProps<"/libro/gracias">) {
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
   const paymentId = one(params.payment_id) || one(params.collection_id);
   const statusHint = one(params.status) || one(params.collection_status);
+  const errorCode = one(params.code).replace(/[^a-z0-9_-]/gi, "").slice(0, 48) || null;
 
   let result: PaymentCheck = "unknown";
   if (paymentId) {
@@ -34,6 +35,7 @@ export default async function ThanksPage(props: PageProps<"/libro/gracias">) {
       result={result === "approved" ? "approved" : result === "pending" ? "pending" : "failed"}
       paymentId={/^\d+$/.test(paymentId) ? paymentId : null}
       downloadUrl={downloadUrl}
+      errorCode={result === "approved" ? null : errorCode}
     />
   );
 }

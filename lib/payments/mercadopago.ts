@@ -27,6 +27,20 @@ type PreferenceInput = {
   pendingUrl: string;
 };
 
+/** Mercado Pago rejected the request. `code` is safe to show: HTTP status + MP's short error name. */
+export class MercadoPagoError extends Error {
+  constructor(
+    public status: number,
+    public mpError: string
+  ) {
+    super(`Mercado Pago preference failed: ${status} ${mpError}`);
+  }
+
+  get code() {
+    return `${this.status}${this.mpError ? `-${this.mpError}` : ""}`;
+  }
+}
+
 export async function createPreference(input: PreferenceInput): Promise<string> {
   const res = await fetch(`${API}/checkout/preferences`, {
     method: "POST",
@@ -60,7 +74,14 @@ export async function createPreference(input: PreferenceInput): Promise<string> 
   });
 
   if (!res.ok) {
-    throw new Error(`Mercado Pago preference failed: ${res.status} ${await res.text()}`);
+    const body = await res.text();
+    console.error(`Mercado Pago preference failed: ${res.status} ${body}`);
+    let mpError = "";
+    try {
+      const parsed = JSON.parse(body) as { error?: string; message?: string };
+      mpError = String(parsed.error || parsed.message || "");
+    } catch {}
+    throw new MercadoPagoError(res.status, mpError.toLowerCase().replace(/[^a-z0-9_]+/g, "_").slice(0, 40));
   }
   const data = (await res.json()) as { init_point?: string };
   if (!data.init_point) throw new Error("Mercado Pago preference has no init_point");

@@ -20,6 +20,10 @@ const whatsappText = encodeURIComponent(
   'Hola Yerson, quiero comprar el libro "El viaje de la información en obra". ¿Cómo hago el pago?'
 );
 
+const yapeText = encodeURIComponent(
+  'Hola Yerson, ya pagué por Yape/Plin el libro "El viaje de la información en obra". Te envío la captura.'
+);
+
 const checkoutUrl = process.env.NEXT_PUBLIC_BOOK_CHECKOUT_URL?.trim();
 
 /**
@@ -43,6 +47,12 @@ export const book = {
   /** What Mercado Pago charges (Peru account → soles). Keep in line with priceLocal. */
   charge: { amount: 45, currency: "PEN" },
   whatsappUrl: `https://wa.me/${settings.phoneHref.replace("+", "")}?text=${whatsappText}`,
+  /** Yape / Plin: shown on the buy box so people in Peru can pay directly. */
+  yape: {
+    number: "955 879 836",
+    holder: "Yerson Pajares",
+    whatsappUrl: `https://wa.me/${settings.phoneHref.replace("+", "")}?text=${yapeText}`,
+  },
   /** External store checkout (Hotmart, Gumroad…), if any. */
   storeUrl: checkoutUrl || null,
   /** Amazon Kindle product page, if published. */

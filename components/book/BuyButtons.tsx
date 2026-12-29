@@ -49,7 +49,6 @@ export function BuyButtons({
     </Button>
   );
 
-  const whatsappIsPrimary = !mpEnabled && !book.storeUrl && !book.amazonUrl;
   const amazonIsSecondary = Boolean(book.amazonUrl) && (mpEnabled || Boolean(book.storeUrl));
   const secondaryVariant = onDark ? "secondaryOnDark" : "secondary";
 
@@ -80,13 +79,30 @@ export function BuyButtons({
               ? t.book.amazonNote
               : t.book.payNote}
       </p>
-      {!whatsappIsPrimary && (
-        <p className={`mt-2 text-sm ${muted}`}>
-          <a href={book.whatsappUrl} target="_blank" rel="noopener noreferrer" className={link}>
-            {t.book.altWhatsapp} →
-          </a>
+      <div
+        className={
+          onDark
+            ? "mt-6 max-w-md border border-on-deep/20 bg-deep-soft/60 p-5"
+            : "mt-6 max-w-md border border-line border-l-2 border-l-accent-bright bg-paper-dim p-5"
+        }
+      >
+        <p className={`font-mono text-xs uppercase tracking-[0.2em] ${onDark ? "text-accent-bright" : "text-accent"}`}>
+          {t.book.yapeTitle} · {book.priceLocal}
         </p>
-      )}
+        <p className="mt-3 font-display text-3xl tracking-tight">{book.yape.number}</p>
+        <p className={`mt-1 text-sm ${muted}`}>
+          {t.book.yapeHolder} {book.yape.holder}
+        </p>
+        <p className={`mt-3 text-sm leading-relaxed ${muted}`}>{t.book.yapeSteps}</p>
+        <a
+          href={book.yape.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`mt-3 inline-block text-sm font-medium ${link}`}
+        >
+          {t.book.yapeSend} →
+        </a>
+      </div>
     </div>
   );
 }

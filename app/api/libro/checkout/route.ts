@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { book } from "@/lib/data/book";
-import { createPreference, isMercadoPagoEnabled } from "@/lib/payments/mercadopago";
+import { createPreference, isMercadoPagoEnabled, MercadoPagoError } from "@/lib/payments/mercadopago";
 
 /**
  * POST from the "Comprar con Mercado Pago" form: creates a Checkout Pro
@@ -30,6 +30,8 @@ export async function POST(request: NextRequest) {
     return Response.redirect(initPoint, 303);
   } catch (error) {
     console.error(error);
-    return Response.redirect(`${origin}/libro/gracias?status=failure`, 303);
+    // A short code (e.g. 401-unauthorized) so a failed setup can be diagnosed from the page.
+    const code = error instanceof MercadoPagoError ? error.code : "network";
+    return Response.redirect(`${origin}/libro/gracias?status=failure&code=${encodeURIComponent(code)}`, 303);
   }
 }

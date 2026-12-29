@@ -11,10 +11,12 @@ export function ThanksClient({
   result,
   paymentId,
   downloadUrl,
+  errorCode = null,
 }: {
   result: "approved" | "pending" | "failed";
   paymentId: string | null;
   downloadUrl: string | null;
+  errorCode?: string | null;
 }) {
   const { t } = useLanguage();
   const th = t.book.thanks;
@@ -41,6 +43,11 @@ export function ThanksClient({
         <Kicker>{book.title}</Kicker>
         <h1 className="mt-5 font-display text-4xl tracking-tight md:text-5xl">{title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-ink-soft">{text}</p>
+        {errorCode && (
+          <p className="mt-3 font-mono text-xs text-muted">
+            {th.errorCode}: {errorCode}
+          </p>
+        )}
         {paymentId && (
           <p className="mt-3 font-mono text-xs text-muted">
             {th.operation}: {paymentId}
